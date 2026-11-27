@@ -17,9 +17,9 @@ const email = 'carl.oropesa11@gmail.com';
 // commits; usage from UPLB-TKS's own Usage Analytics page.
 // Each one carries its window. Windowed; never extrapolated.
 const facts = [
-  { value: '878', label: 'production deploys of my code, 8\u00a0Apr to 12\u00a0Nov\u00a02026' },
-  { value: '2,656', label: 'personnel clocking in, 30 days to 12\u00a0Nov\u00a02026' },
-  { value: '100,415', label: 'attendance punches, 30 days to 12\u00a0Nov\u00a02026' },
+  { value: '945', label: 'production deploys of my code, 8\u00a0Apr to 26\u00a0Nov\u00a02026' },
+  { value: '2,709', label: 'personnel clocking in, 30 days to 27\u00a0Nov\u00a02026' },
+  { value: '131,989', label: 'attendance punches, 30 days to 27\u00a0Nov\u00a02026' },
 ];
 
 interface Project {
@@ -44,10 +44,10 @@ const projects: Project[] = [
     desc: "Daily time records, leave, performance reviews, certificates of service, travel requests and schedules for 4,000+ UP Los Baños personnel, served through two Filament panels: HR admin and employee self-service. It replaced the university's paper processes, and the rest of the ecosystem is built around it.",
     // Real production figures from the system's own Usage Analytics page.
     spec: [
-      ['serves', '4,000+ UP Los Baños personnel. 2,656 timed in within the 30 days to 12 Nov 2026, and 2,188 on 4 Nov alone.'],
-      ['captured', '100,415 attendance punches over the 30 days to 12 Nov 2026: 88.2% directly (web 57.4%, kiosk 30.8%) and 11.7% keyed in by hand. Over the 7 days to 12 Nov, 97.9% came in directly.'],
-      ['traffic', '222,540 page views and 17,749 logins over the 30 days to 12 Nov 2026; 1,249 unique users on an average working day, peaking at 2,204 on 3 Nov, and 439 concurrent at the 8 AM clock-in rush on 12 Nov.'],
-      ['shipped', "618 tagged production deploys from 8 Apr to 12 Nov 2026, each release with a “What's New” page written for personnel"],
+      ['serves', '4,000+ UP Los Baños personnel. 2,709 timed in within the 30 days to 27 Nov 2026, and 2,256 on 4 Nov alone.'],
+      ['captured', '131,989 attendance punches over the 30 days to 27 Nov 2026: 92.1% directly (web 62.5%, kiosk 29.7%) and 7.8% keyed in by hand. Over the 7 days to 27 Nov, 94.4% came in directly.'],
+      ['traffic', '300,539 page views and 18,006 logins over the 30 days to 27 Nov 2026; 1,629 unique users on an average working day, peaking at 2,204 on 3 Nov, and 371 concurrent at the 8 AM clock-in rush on 27 Nov.'],
+      ['shipped', "641 tagged production deploys from 8 Apr to 26 Nov 2026, each release with a “What's New” page written for personnel"],
     ],
     highlights: [
       'DTR engine: flexible periods, biometric and manual attendance merged, grace-period undertime.',
@@ -56,10 +56,13 @@ const projects: Project[] = [
       'Leave management that is the canonical balance source for the whole ecosystem; the HR system of record reads it over REST.',
       "A clean hand-off to payroll: once the office head signs a DTR, a timekeeper locks it, which freezes the timesheet (days, minutes and a hash) that the payroll app pulls over REST with a read-only token.",
       "Scheduling shaped by how the university actually works: split shifts with a configurable break end, a request-and-approve flow for assignments and new shifts, schedules suggested from a person's own attendance history, and whole-roster fit triage in one pass.",
+      "A Duty Roster for shift staff: a timekeeper enters a whole group's shifts by date, with holidays and approved leave already marked, and night and 24-hour duties stay on the date they start when the DTR prints, per HRDO rulings.",
+      "Chasing the 8 AM and 5 PM slowdowns with evidence: requests were queuing for a small PHP worker pool that the monitoring couldn't see. The dashboard now loads in one request instead of six, and a stalled Redis gives up in seconds instead of holding a worker for up to a minute.",
+      "Logins, errors, punches taken in TKS and approval decisions also go to the university's central log (UPLB-CLS) over Kafka, so there's a record of who did what outside the app itself.",
+      "Timekeepers edit their own staff's records in the HR system of record, opened straight from TKS without signing in again, and HR can filter every change they make.",
       'A reusable approval-workflow state machine (draft to approved) with per-transition audit logging, later extracted into its own app.',
       'Identity and context: one-time-token SSO from the UPLB Portal, Google One Tap locked to the up.edu.ph domain, and a read-only Calendar sync that tags where someone is working. Work-from-home days are marked on the DTR automatically, and the person can change the tag any time.',
       "Guest mode: a fabricated tenant, so the system can be demoed to a room without projecting a real employee's name, birthdate or leave balance. Office scope is pinned to an empty override (10 visible personnel out of 5,089), Kafka is muted for the session so invented people never reach the live bus, writes are denied on anything scoping can't confine, and it's off by default.",
-      "A small opt-out break-room mini-game on the dashboard, deliberately never joined to attendance data so play can't be read as evaluation.",
     ],
     stack: ['PHP 8.2', 'Laravel 12', 'Filament 3', 'Livewire 3', 'MySQL', 'Apache Kafka', 'Tailwind CSS', 'DomPDF', 'PHPUnit 11', 'GitHub Actions'],
     caseStudy: { slug: 'ledger-lite', label: 'the Ledger Lite redesign' },
@@ -76,7 +79,8 @@ const projects: Project[] = [
       ['used by', '685 people signed in from 23 Jul, when sign-in logging went live, to 14 Oct 2026.'],
     ],
     highlights: [
-      'IPCR module: semestral rating periods, weighted target distribution validated to 100%, and UP SPMS-compliant landscape PDFs.',
+      'IPCR module: rating periods on semestral or custom dates, weighted target distribution validated to 100%, and printables that match the UP SPMS and HRDO forms.',
+      'Draft with AI, live since 19 Nov 2026: a person exports their completed tasks as a prompt for any AI, pastes the reply back, and previews every line before it becomes a draft IPCR. Nothing they already wrote is changed, and each commitment links the tasks it cites.',
       "Ratings that show the maths: the final rating builds live as a reviewer picks each score, every pick saves itself, and the band's name waits until every target is rated.",
       'Cross-app import with stable identity resolution (uuid, then email, then employee number) and a dry-run preview built on rolled-back transactions.',
     ],
@@ -88,11 +92,12 @@ const projects: Project[] = [
     name: 'UPLB Kiosk',
     kind: 'Offline-first attendance terminal',
     role: 'lead developer · primary author',
-    desc: "Shared walk-up terminals for personnel who don't sit at a desk, writing punches straight into the TKS database. The kiosks carried 30.8% of every punch, nearly a third, in the 30 days to 12 Nov 2026. They're offline-first because a building's network is not a given, and every punch a kiosk fails to take is one a timekeeper has to key in later.",
+    desc: "Shared walk-up terminals for personnel who don't sit at a desk, writing punches straight into the TKS database. The kiosks carried 29.7% of every punch, nearly three in ten, in the 30 days to 27 Nov 2026. They're offline-first because a building's network is not a given, and every punch a kiosk fails to take is one a timekeeper has to key in later.",
     highlights: [
       "Offline-first punching: a dropped network doesn't drop the punch. Attendance is stored locally and replayed through a sync endpoint, and the screen says plainly that the punch is saved either way.",
       'Machine identity that survives a cleared browser: a device token issued once and mirrored across cookie and localStorage, so one physical kiosk stays one row instead of spawning a new device every session.',
       "Punch hygiene at the door: configurable cooldown windows and same-status rescan suppression, so a second tap in the queue can't become a second punch.",
+      "Each kiosk picks IN or OUT from a TKS schedule or, where it's switched on, from the person's last tap.",
     ],
     stack: ['PHP 8.2', 'Laravel 12', 'Filament 4', 'Livewire', 'Tailwind CSS 4', 'Vite 7'],
   },
@@ -104,7 +109,7 @@ const projects: Project[] = [
     desc: "Integer-centavo computation, effective-dated authorities, segregation of duties and immutable hashed register snapshots. It is deliberately not authorized to run live payroll yet: the build names its own go-live gates (HRDO, Accounting, the resident COA auditor, BIR, the servicing bank) instead of implying sign-off it doesn't have.",
     highlights: [
       'Holiday-pay entitlement end to end: an effective-dated HolidayPayAuthority, a resolver that returns a HolidayPayVerdict value object instead of a bare boolean, contract-level wiring, Gate policies and the Filament resource around it.',
-      "Billing contract staff from TKS: an hourly job fetches locked DTR timesheets, the pay run pre-fills billed days from them, and a line is blocked if TKS has reopened or revised the DTR since the fetch.",
+      "Billing contract staff from TKS: an hourly job fetches locked DTR timesheets, the pay run pre-fills billed days from them, and a line is blocked if TKS has reopened or revised the DTR since the fetch. The timekeeping inbox shows where each locked DTR is in payroll.",
       'Owned the delivery pipeline: dev-to-main auto-merge with deployment tagging, a local git-reset deploy replacing brittle SSH updates, and deployer-safe filesystem and log permissions.',
       'Wrote the production-environment documentation the next person needs: configuration, permissions, known issues, and the COS/ICS holiday-pay rules.',
     ],
@@ -127,14 +132,15 @@ const projects: Project[] = [
     id: 'shared',
     name: 'UPLB HR Ecosystem',
     kind: 'Shared systems',
-    role: 'core contributor · 4 shared team repos',
-    desc: "The ecosystem's shared apps: the HR system of record, SALN asset-disclosure e-filing, salary-document submission and the submission portal. In these team codebases I owned specific, load-bearing layers.",
+    role: 'core contributor · 5 shared team repos',
+    desc: "The ecosystem's shared apps: the HR system of record, SALN asset-disclosure e-filing, salary-document submission, the submission portal and committee management. In these team codebases I owned specific, load-bearing layers.",
     highlights: [
       'SALN e-filing, as one of its two largest contributors: the Kafka consumer layer with transactional staging, UUID standardization across core models, and coordinate-mapped PDF generation onto official government forms (FPDI).',
       'HR system of record: a bulk employee-number importer with selective field mapping, a composite user, personnel and appointment creation flow, and model change-detection logic.',
+      "Committee management (CMIS): took a teammate's build to production in Nov 2026. Offices draft committee issuances in the Chancellor's office layout, a member's status and term fill in from their HR appointment, and the deploy now stops at the first failing step, after one run reported green while production kept the old code.",
       'Submission portal: submission-window controls that gate user uploads behind an admin toggle, and versioned salary-document handling.',
     ],
-    stack: ['Laravel 11', 'Filament 3', 'PostgreSQL', 'MariaDB', 'Kafka', 'RabbitMQ', 'FPDI/FPDF', 'Vue 3'],
+    stack: ['Laravel 11–13', 'Filament 3–5', 'PostgreSQL', 'MariaDB', 'Kafka', 'RabbitMQ', 'FPDI/FPDF', 'Vue 3'],
   },
 ];
 
@@ -145,7 +151,7 @@ const ownership = [
   },
   {
     title: 'Changelogs in plain language',
-    desc: "Every release ships a personnel-facing “What's New” page in the words of the people who use it. AI drafts it, a human reviews it behind an approval gate, and tests guard the pipeline. Four thousand people shouldn't have to guess what changed.",
+    desc: "Every release ships a personnel-facing “What's New” page in the words of the people who use it. AI drafts it, a human reviews it behind an approval gate, and tests guard the pipeline. The guides and page tours come in plain English and Tagalog. Four thousand people shouldn't have to guess what changed.",
   },
   {
     title: 'Verification over “it works”',
@@ -202,11 +208,11 @@ const aiPractices = [
   },
   {
     title: 'AI in production',
-    desc: "An AI changelog generator behind a human-review gate feeds every release's “What's New” page, guarded by tests. An earlier flow that drafted performance reviews from task logs was retired in July 2026, once it went unused.",
+    desc: "An AI changelog generator behind a human-review gate feeds every release's “What's New” page, guarded by tests. Since Nov 2026, personnel can also draft their performance review from their own task log through any AI, then check every line in a preview before anything saves. The first version went unused and was retired in July; this rebuild keeps the person in charge.",
   },
   {
     title: 'Discipline that compounds',
-    desc: 'Conventional commits, documented Kafka integration contracts, accomplishment reports drafted from the git history, and CI/CD on self-hosted runners. The boring parts that make AI leverage compound instead of decay.',
+    desc: "Conventional commits, documented Kafka integration contracts, accomplishment reports drafted from the git history and imported straight onto the performance app's task board, and CI/CD on self-hosted runners across nine apps. The boring parts that make AI leverage compound instead of decay.",
   },
 ];
 
@@ -259,7 +265,7 @@ const navLinks = [
               ))
             }
             <p class="stamp-wrap">
-              <span class="stamp" data-punch="stamp"><b>Verified</b> <small>12 Nov 2026</small></span>
+              <span class="stamp" data-punch="stamp"><b>Verified</b> <small>27 Nov 2026</small></span>
             </p>
           </div>
           <p class="hero-cta mono">
@@ -276,7 +282,7 @@ const navLinks = [
       <section id="work" class="section">
         <div class="sec-head">
           <h2>Work</h2>
-          <p class="label">roles reflect commit ownership as of 24 Sep 2026</p>
+          <p class="label">roles reflect commit ownership as of 26 Nov 2026</p>
         </div>
         <p class="sec-lede">Internal university systems doing compliance-heavy work: civil-service forms, approval chains, audit trails and encrypted personal data. They're private government codebases, so instead of live demos each entry gives the architecture, the decisions and the real usage. Two redesigns have case studies rebuilt with invented people, and the code you can install yourself is my <a class="link" href="#page-builder">open-source Filament plugin</a>, further down.</p>
         {
